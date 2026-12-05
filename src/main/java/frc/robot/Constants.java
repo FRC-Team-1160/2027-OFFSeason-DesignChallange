@@ -16,4 +16,23 @@ public final class Constants {
   public static class OperatorConstants {
     public static final int kDriverControllerPort = 0;
   }
+
+   public static class ControllerButtonConstants {
+    public static final int Y = 4;
+    public static final int B = 2;
+    public static final int A = 1;
+    public static final int X = 3;
+    public static final int RB = 6;
+    public static final int LB = 5;
+  }
+
+  public static class ElevatorConstants {
+    public static final int ELEVATOR_ID = 0; //Temporay ID REPLACE WITH REAL ID EVENTUALLY
+  }
+
+    public static class IO {
+      public static final int MAIN_CONTROLLLER_PORT = 0;
+    }
+
+
 }
