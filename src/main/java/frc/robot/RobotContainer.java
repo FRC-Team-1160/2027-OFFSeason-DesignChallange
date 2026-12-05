@@ -10,10 +10,10 @@ import frc.robot.commands.ExampleCommand;
 import frc.robot.subsystems.Elevator;
 import frc.robot.subsystems.ExampleSubsystem;
 import org.wpilib.command2.Command;
+import org.wpilib.command2.Commands;
 import org.wpilib.command2.button.CommandXboxController;
 import org.wpilib.command2.button.Trigger;
 import org.wpilib.command2.button.CommandGenericHID;
-import org
 /**
  * This class is where the bulk of the robot should be declared. Since Command-based is a
  * "declarative" paradigm, very little robot logic should actually be handled in the {@link Robot}
@@ -50,16 +50,37 @@ public class RobotContainer {
   private void configureBindings() {
     
     // Schedule `ExampleCommand` when `exampleCondition` changes to `true`
-    new Trigger(m_exampleSubsystem::exampleCondition)
-        .onTrue(new ExampleCommand(m_exampleSubsystem));
+   // new Trigger(m_exampleSubsystem::exampleCondition)
+     //   .onTrue(new ExampleCommand(m_exampleSubsystem));
 
     // Schedule `exampleMethodCommand` when the Xbox controller's B button is pressed,
     // cancelling on release.
-    
 
-    m_driverController.b().whileTrue(m_exampleSubsystem.exampleMethodCommand());
 
-     //new Trigger
+
+
+    //For Testing
+    main_stick.x().whileTrue(
+      Commands.startEnd(
+        () -> m_elevator.setElevatorVolts(5.0),
+        () -> m_elevator.setElevatorVolts(0.0),
+        m_elevator
+      )
+    );
+
+    main_stick.y().whileTrue(
+      Commands.startEnd(
+        () -> m_elevator.setElevatorVolts(-5.0),
+        () -> m_elevator.setElevatorVolts(0.0),
+        m_elevator  
+      )
+    );
+
+    //m_driverController.b().whileTrue(m_exampleSubsystem.exampleMethodCommand());
+
+
+
+  
   }
 
   /**
